@@ -4,16 +4,21 @@ using Unity.VisualScripting;
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.Rendering;
+using Mono.Cecil.Cil;
 
 public class S_Reel : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-   // RectTransform reelTransform;
+    // RectTransform reelTransform;
+    [Header("SlotWindow")]
     [SerializeField] RectTransform slotWindow;
     [SerializeField] RectTransform slotitem;
 
+    [Header("spin settings")]
     [SerializeField] float spinspeed = 900f;
-    [SerializeField] float stopduration = 0.95f;
+    [SerializeField] float stopduration = 1.5f;
+
+   
     bool isspinning;
 
     Tween stoptween;
@@ -42,19 +47,39 @@ public class S_Reel : MonoBehaviour
     void Update()
     {
         if (!isspinning) return;
+
+        //foreach(S_Symbol symbol in reelssymbols)
+        //{
+        //    Vector2 symbolposition = slotWindow.InverseTransformPoint(symbol.transform.position);
+
+
+
+
+        //        symbolposition.y -= spinspeed * Time.deltaTime; // moving symbol downward
+
+
+        //    if (symbolposition.y > slotitem.rect.height)
+        //    {
+        //        symbolposition.y +=  150 * 15;
+        //    }
+
+        //    symbol.transform.position = slotWindow.TransformPoint(symbolposition);
+        //}
+
         Vector2 pos = slotitem.anchoredPosition;
         pos.y -= spinspeed * Time.deltaTime;
-        if(pos.y < -16f)
+        if (pos.y < -200f)
         {
-            pos.y = 508f;
+            pos.y = 1921f;
         }
         slotitem.anchoredPosition = pos;
     }
 
 
-    public void movereel(S_Reel reel)
+    public void movereel()
     {
         // RectTransform reelTransform = reel.GetComponent<RectTransform>();
+      
         stoptween?.Kill();
         isspinning = true;
         //if(isspinning)
@@ -78,41 +103,60 @@ public class S_Reel : MonoBehaviour
     //        reelTransform.anchoredPosition = pos;
     //        yield return new WaitForSeconds(timeinterval);
     //    }
-        
-
-
     //}
 
     public void stopatsymbol(SlotObjects outcome)
     {
-       // StopAllCoroutines();
+       
        if (!isspinning) return;
-        S_Symbol[] symbol = slotitem.GetComponentsInChildren<S_Symbol>();
-        S_Symbol symbolget = null;
+        S_Symbol[] symbols = slotitem.GetComponentsInChildren<S_Symbol>(); // passing symbols in a array
 
-        if(symbol != null)
+        S_Symbol symbol = null; // null symbol variable to store the actual symbol outcome 
+
+        float closestdistance = float.MaxValue; // to check the symbol closest distance
+
+        if(symbols != null)
         {
-            foreach (S_Symbol desiredsymbol in symbol)
+            foreach (S_Symbol desiredsymbol in symbols)
             {
 
-                if (desiredsymbol.slotselements == outcome)
+                if (desiredsymbol.slotselements != outcome) continue;
+
+                //get the desired symbol positon
+                Vector2 symbolcurrentposition = slotWindow.InverseTransformPoint(desiredsymbol.transform.position);
+
+                //checking the differnce between the slotwindow center and symbol current position in y axis
+                float distance = slotWindow.rect.center.y - symbolcurrentposition.y;
+
+                //only taking the symbol which is greater then and equals to 0 and less then closest distance
+                if (distance >= 0 && distance < closestdistance) // 
                 {
-                    isspinning = false;
-                   symbolget = desiredsymbol;
+                    closestdistance = distance; // recalculating distance every iteration as we get the closest distance from the symbol distance
+                    symbol = desiredsymbol; // reallocating desired symbol every iteration to get the closest symbol
+                }
                   
 
-                  // slotitem.position += slotWindow.TransformVector(difference);
-                    //Vector3 targetposition = slotitem.anchoredPosition + 
-                    //                         slotWindow.InverseTransformVector(slotWindow.TransformVector(difference));
-                    
-                    break;
-                }
+                
             }
-            Vector2 symbolposition = slotWindow.InverseTransformPoint(symbolget.transform.position);
+
+            if (symbol == null) return;
+
+            // getting the symbol position
+            Vector2 symbolposition = slotWindow.InverseTransformPoint(symbol.transform.position);
+
+            //slot window center positon
             Vector2 windowCenter = slotWindow.rect.center;
+
+            //distance between windowcenter and symbol position
             Vector2 difference = windowCenter - symbolposition;
+
+            isspinning = false; // stopping spinning of the wheel
+
+            // calculating target position respetive to the reel position
             Vector3 targetposition = slotitem.position + slotWindow.TransformVector(difference);
-            stoptween = slotitem.DOMove(targetposition, stopduration).SetEase(Ease.Linear);
+
+            //tweening the reel with dottween for smooth animation
+            stoptween = slotitem.DOMove(targetposition, stopduration).SetEase(Ease.OutCubic);
 
 
         }

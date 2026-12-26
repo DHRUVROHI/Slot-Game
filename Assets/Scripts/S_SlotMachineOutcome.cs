@@ -12,7 +12,7 @@ public class S_SlotMachineOutcome : MonoBehaviour
     public static System.Action<bool> payouts;
 
     //reel move action
-    public static System.Action<S_Reel> movereel;
+    public static System.Action movereel;
     public static System.Action<int> slowmovereel;
 
 
@@ -63,9 +63,9 @@ public class S_SlotMachineOutcome : MonoBehaviour
         //movereel.Invoke(reel[2]);
 
         //yield return new WaitForSeconds(1.5f);
-        movereel.Invoke(reel[0]);
-        movereel.Invoke(reel[1]);
-        movereel.Invoke(reel[2]);
+        movereel.Invoke();
+        movereel.Invoke();
+        movereel.Invoke();
 
         for (int i = 0; i < slotitems.GetLength(0); i++)
         {
