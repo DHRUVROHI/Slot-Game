@@ -1,8 +1,21 @@
 # Slot Game
 
+<img width="1287" height="719" alt="image" src="https://github.com/user-attachments/assets/0daa8098-0580-4d42-818c-e24835bddca8" />
+
+
+<img width="1279" height="714" alt="image" src="https://github.com/user-attachments/assets/6beede8b-f3ec-47c8-9a1e-806b361deb93" />
+
+
+<img width="1286" height="725" alt="image" src="https://github.com/user-attachments/assets/7dc41df0-932b-4d29-a566-ef8b31d6b812" />
+
+
+
+
+
+
 OverView
 
-A slot Game Which is Similar to the Older Pokemon style slot machine Games in a random outcome is picked on the three slots
+I Made a slot Game Which is Similar to the Older Pokemon style slot machine Games in which random outcome is picked on the center three slots
 
 <img width="972" height="393" alt="image" src="https://github.com/user-attachments/assets/ca076fd1-6086-40ce-9e27-a0b6e8015514" />
 
