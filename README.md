@@ -23,7 +23,7 @@ I Made a slot Game Which is Similar to the Older Pokemon style slot machine Game
 
 # Instructions to Run WebGL Build
 
-Follow The itch.io Link  -> Slot machine Game( ) 
+Follow The itch.io Link  -> Slot machine Game(https://dhruvgamz.itch.io/its-time-to-gambleeeeeeeeeeeeeeeeeee) 
 
 
 # Bonus feature 
