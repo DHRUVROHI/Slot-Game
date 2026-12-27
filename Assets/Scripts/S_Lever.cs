@@ -13,8 +13,9 @@ public class S_LeverAnimatin : MonoBehaviour
 
     private void OnDisable()
     {
-        
+        S_SlotMachineOutcome.lever -= Onleverpull;
     }
+  
     
     public void Onleverpull()
     {

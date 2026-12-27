@@ -14,14 +14,5 @@ public class S_Symbol : MonoBehaviour
         image.sprite = slotselements.slotsprite;
     }
 
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+  
 }

@@ -8,7 +8,7 @@ public class S_SlotMachineOutcome : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     //UI Manager Actions
-    public static System.Action credits;
+    public static System.Action<bool> credits;
     public static System.Action<bool , int> payouts;
 
     //reel move action
@@ -40,6 +40,10 @@ public class S_SlotMachineOutcome : MonoBehaviour
     private void OnEnable()
     {
         S_UIManager.betamountset += isreelslot;
+    }
+    private void OnDisable()
+    {
+        S_UIManager.betamountset -= isreelslot;
     }
 
     public void pushslots() // Pushing slots in the 2d array of slotitems
@@ -142,27 +146,27 @@ public class S_SlotMachineOutcome : MonoBehaviour
                     secondSlotObjectsOutcome.slotindex + " " + thirdSlotObjectsOutcome + " " + thirdSlotObjectsOutcome.slotindex);
                     Debug.Log("JackPot");
                     S_AudioManager.instance.playjackpotSound();
-                    credits?.Invoke();
+                    credits?.Invoke(true);
                     payouts.Invoke(true, 7000);
                 }
 
                 // condition : cherry
                 else if (firstSlotObjectsOutcome.slotindex == 1)
                 {
-                    credits?.Invoke();
-                    payouts.Invoke(true, 200);
+                    credits?.Invoke(false);
+                    payouts.Invoke(true, 500);
                 }
                 // condition :  Bell
                 else if (firstSlotObjectsOutcome.slotindex == 2)
                 {
-                    credits?.Invoke();
-                    payouts.Invoke(true, 500);
+                    credits?.Invoke(false);
+                    payouts.Invoke(true, 700);
                 }
                 // condition :  Bar
                 else if (firstSlotObjectsOutcome.slotindex == 3)
                 {
-                    credits?.Invoke();
-                    payouts.Invoke(true, 5000);
+                    credits?.Invoke(false);
+                    payouts.Invoke(true, 900);
                 }
 
             }
@@ -170,7 +174,7 @@ public class S_SlotMachineOutcome : MonoBehaviour
             //condition : 1 bar in any 3 reel
             else if (firstSlotObjectsOutcome.slotindex == 3 || secondSlotObjectsOutcome.slotindex == 3 || thirdSlotObjectsOutcome.slotindex == 3)
             {
-                credits?.Invoke();
+                credits?.Invoke(false);
                 payouts.Invoke(true, 100);
             }
 
@@ -180,7 +184,7 @@ public class S_SlotMachineOutcome : MonoBehaviour
                (secondSlotObjectsOutcome.slotindex == 3 && thirdSlotObjectsOutcome.slotindex == 3)
                || (firstSlotObjectsOutcome.slotindex == 3 && thirdSlotObjectsOutcome.slotindex == 3))
             {
-                credits?.Invoke();
+                credits?.Invoke(false);
                 payouts.Invoke(true, 250);
             }
 
@@ -191,7 +195,7 @@ public class S_SlotMachineOutcome : MonoBehaviour
 
                 Debug.Log(firstSlotObjectsOutcome + " " + firstSlotObjectsOutcome.slotindex + " " + secondSlotObjectsOutcome + " " +
                 secondSlotObjectsOutcome.slotindex + " " + thirdSlotObjectsOutcome + " " + thirdSlotObjectsOutcome.slotindex);
-                credits?.Invoke();
+                credits?.Invoke(false);
                 payouts?.Invoke(false, 0);
 
 

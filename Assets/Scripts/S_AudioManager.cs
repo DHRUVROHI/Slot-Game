@@ -22,69 +22,53 @@ public class S_AudioManager : MonoBehaviour
             return;
         }
         instance = this;
-    }
-
-    private void OnEnable()
-    {
-        
-    }
-    private void OnDisable()
-    {
-        
-    }
-
-    void Start()
-    {
-       if(audioSource == null)
+        if (audioSource == null)
         {
             audioSource = gameObject.AddComponent<AudioSource>(); // adding audio source if audio source is not present in the game object
         }
-
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     public void playGambleroll()
     {
-        audioSource.clip = null;
+      
         audioSource.clip = Gamblescrolling;
+        audioSource.volume = 1f;
+
         audioSource.loop = true;
         audioSource.Play();
     }
 
     public void stopGambleroll()
     {
-        audioSource.clip = null;
+      
         audioSource.loop = false;
         audioSource.Stop();
     }
 
     public void playGamblerollend()
     {
-  
+        audioSource.volume = 1f;
+
         audioSource.PlayOneShot(Gamblestop);
     }
 
     public void playLeverPullSound()
     {
-  
+        audioSource.volume = 1f;
         audioSource.PlayOneShot(LeverPull);
     }
 
     public void playbuttonSound()
     {
-  
+        audioSource.volume = 0.7f;
+
         audioSource.PlayOneShot(buttonPress);
     }
 
     public void playjackpotSound()
     {
-  
+        audioSource.volume = 1f;
+
         audioSource.PlayOneShot(jackpot);
        
     }
@@ -92,9 +76,10 @@ public class S_AudioManager : MonoBehaviour
     public void playCreditsSound()
     {
 
-        audioSource.clip = null;
+       
         audioSource.clip = jackpotMusic;
         audioSource.loop = true;
+        audioSource.volume = 0.7f;
         audioSource.Play();
 
     }
@@ -103,7 +88,7 @@ public class S_AudioManager : MonoBehaviour
     {
         audioSource.loop = false;
         audioSource.Stop();
-        audioSource.clip = null;
+     
     }
    
     
