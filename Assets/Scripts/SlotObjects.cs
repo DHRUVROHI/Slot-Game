@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class SlotObjects : ScriptableObject
 {
+    [Header("Slot Data")]
     public Sprite slotsprite;
     public int slotindex;
 

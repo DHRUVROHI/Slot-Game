@@ -20,13 +20,19 @@ public class S_SlotMachineOutcome : MonoBehaviour
     public static System.Action lever;
 
     //slot objects
+    [Header("Slots Object")]
     public SlotObjects[] slot1;
     public SlotObjects[] slot2;
     public SlotObjects[] slot3;
     SlotObjects[,] slotitems = new SlotObjects[3,4];
+
+    // slots outcome
     private SlotObjects firstSlotObjectsOutcome;
     private SlotObjects secondSlotObjectsOutcome;
     private SlotObjects thirdSlotObjectsOutcome;
+
+    // reels
+    [Header("reel Object")]
     [SerializeField] S_Reel[] reel;
 
     bool isreelstart;
@@ -36,7 +42,7 @@ public class S_SlotMachineOutcome : MonoBehaviour
         S_UIManager.betamountset += isreelslot;
     }
 
-    public void pushslots()
+    public void pushslots() // Pushing slots in the 2d array of slotitems
     {
         for (int i = 0; i < slotitems.GetLength(0); i++)
         {
@@ -52,101 +58,133 @@ public class S_SlotMachineOutcome : MonoBehaviour
         }
     }
 
-    public void isreelslot()
+    public void isreelslot() // functon to make the bool isreelstart true 
     {
         isreelstart = true;
     }
 
-    public void reelslot()
+    public void reelslot() // starting the reelslot :- attached to a button
     {
         if(isreelstart)
         {
-            StartCoroutine(startreelslot());
+            StartCoroutine(startreelslot()); 
         }
        
     }
-   IEnumerator startreelslot()
+    IEnumerator startreelslot()
     {
 
         isreelstart = false;
-        lever?.Invoke();
-        yield return new WaitForSeconds(1f);
-        movereel.Invoke();
-        movereel.Invoke();
-        movereel.Invoke();
 
+        lever?.Invoke(); // invoking the lever animation
+
+        S_AudioManager.instance.playLeverPullSound(); // playing the lever pull sound
+
+        yield return new WaitForSeconds(1.5f);
+
+        // starting the reel roll 
+        S_AudioManager.instance.playGambleroll();
+
+        movereel.Invoke();
+     
         for (int i = 0; i < slotitems.GetLength(0); i++)
         {
-        
-            if (i == 0)
+
+            if (i == 0) // check columns 1 
             {
-                firstSlotObjectsOutcome = slotitems[i , UnityEngine.Random.Range(0,4)];
-               
+                firstSlotObjectsOutcome = slotitems[i, UnityEngine.Random.Range(0, 4)]; // Generating an random outcome
+
             }
 
-         
 
-            if (i == 1)
+
+            if (i == 1) // check columns 2 
             {
-                secondSlotObjectsOutcome = slotitems[i, UnityEngine.Random.Range(0, 4)];
+                secondSlotObjectsOutcome = slotitems[i, UnityEngine.Random.Range(0, 4)]; // Generating an random outcome
             }
 
-            
 
-            if (i == 2 )
+
+            if (i == 2) // check columns 3
             {
-                thirdSlotObjectsOutcome = slotitems[i, UnityEngine.Random.Range(0, 4)];
-              
+                thirdSlotObjectsOutcome = slotitems[i, UnityEngine.Random.Range(0, 4)]; // Generating an random outcome 
+
             }
         }
+        // applying reel stop
         yield return new WaitForSeconds(1.5f);
-        reel[0].stopatsymbol(firstSlotObjectsOutcome);
-       
+        reel[0].stopatsymbol(firstSlotObjectsOutcome); 
+
         yield return new WaitForSeconds(1.1f);
         reel[1].stopatsymbol(secondSlotObjectsOutcome);
-        
+
         yield return new WaitForSeconds(1.2f);
         reel[2].stopatsymbol(thirdSlotObjectsOutcome);
 
         yield return new WaitForSeconds(1.3f);
 
+        S_AudioManager.instance.stopGambleroll();
+        S_AudioManager.instance.playGamblerollend();
+
+        yield return new WaitForSeconds(1f);
+
+        // slots outcome conditions
+
         if (firstSlotObjectsOutcome != null && secondSlotObjectsOutcome != null && thirdSlotObjectsOutcome != null)
         {
+           
             if (firstSlotObjectsOutcome.slotindex == secondSlotObjectsOutcome.slotindex && secondSlotObjectsOutcome == thirdSlotObjectsOutcome)
             {
-                if(firstSlotObjectsOutcome.slotindex == 4)
+                // condition : jackpot (All 7)
+                if (firstSlotObjectsOutcome.slotindex == 4)
                 {
                     Debug.Log(firstSlotObjectsOutcome + " " + firstSlotObjectsOutcome.slotindex + " " + secondSlotObjectsOutcome + " " +
                     secondSlotObjectsOutcome.slotindex + " " + thirdSlotObjectsOutcome + " " + thirdSlotObjectsOutcome.slotindex);
                     Debug.Log("JackPot");
+                    S_AudioManager.instance.playjackpotSound();
                     credits?.Invoke();
-                    payouts.Invoke(true , 7000);
-                }
-               else if(firstSlotObjectsOutcome.slotindex == 1)
-                {
-                    credits?.Invoke();
-                    payouts.Invoke(true , 200);
+                    payouts.Invoke(true, 7000);
                 }
 
+                // condition : cherry
+                else if (firstSlotObjectsOutcome.slotindex == 1)
+                {
+                    credits?.Invoke();
+                    payouts.Invoke(true, 200);
+                }
+                // condition :  Bell
                 else if (firstSlotObjectsOutcome.slotindex == 2)
                 {
                     credits?.Invoke();
-                    payouts.Invoke(true , 500 );
+                    payouts.Invoke(true, 500);
                 }
+                // condition :  Bar
                 else if (firstSlotObjectsOutcome.slotindex == 3)
                 {
                     credits?.Invoke();
-                    payouts.Invoke(true , 5000);
+                    payouts.Invoke(true, 5000);
                 }
 
             }
 
+            //condition : 1 bar in any 3 reel
             else if (firstSlotObjectsOutcome.slotindex == 3 || secondSlotObjectsOutcome.slotindex == 3 || thirdSlotObjectsOutcome.slotindex == 3)
             {
                 credits?.Invoke();
                 payouts.Invoke(true, 100);
             }
 
+            //condition : 2 bars in any 3 reel
+
+            else if ((firstSlotObjectsOutcome.slotindex == 3 && secondSlotObjectsOutcome.slotindex == 3) ||
+               (secondSlotObjectsOutcome.slotindex == 3 && thirdSlotObjectsOutcome.slotindex == 3)
+               || (firstSlotObjectsOutcome.slotindex == 3 && thirdSlotObjectsOutcome.slotindex == 3))
+            {
+                credits?.Invoke();
+                payouts.Invoke(true, 250);
+            }
+
+            //condition : if nothing matched
             else
             {
 
@@ -160,6 +198,7 @@ public class S_SlotMachineOutcome : MonoBehaviour
             }
        
         }
+       
 
     }
 
