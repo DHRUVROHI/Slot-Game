@@ -1,6 +1,6 @@
 
 using System.Collections;
-using UnityEditor;
+
 using UnityEngine;
 
 public class S_SlotMachineOutcome : MonoBehaviour

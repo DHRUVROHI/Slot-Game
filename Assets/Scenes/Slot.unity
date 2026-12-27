@@ -21428,7 +21428,7 @@ MonoBehaviour:
   Howmuchdoyouwanttobet: {fileID: 279412104}
   credits: 1000
   payouts: 0
-  timeinterval: 0.00025
+  timeinterval: 0.0000001
   WinPanel: {fileID: 1935034436}
   WinpanelmoveY: 0
   winpanelmovetime: 0.5
@@ -32537,8 +32537,8 @@ SceneRoots:
   - {fileID: 710503281}
   - {fileID: 1985814877}
   - {fileID: 28811060}
-  - {fileID: 1398469448}
-  - {fileID: 545595755}
-  - {fileID: 1023559662}
   - {fileID: 1680151448}
+  - {fileID: 1398469448}
+  - {fileID: 1023559662}
+  - {fileID: 545595755}
   - {fileID: 820375956}
