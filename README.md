@@ -71,7 +71,7 @@ to Apply animation on UI i used "DotTween" so it won't have run every frame and 
 <img width="1178" height="685" alt="image" src="https://github.com/user-attachments/assets/d1eb6883-a2fb-4793-9d7c-c93d06967610" />
 
 
-to make the UI faster i seprated UI Canvas according to their responsibility so it won't have run every frame when credits or vfx is working on the UI Canvas  
+to make the UI faster i seprated UI Canvas according to their responsibility so it won't have to run every frame when credits or vfx is working on the UI Canvas  
 <img width="971" height="745" alt="image" src="https://github.com/user-attachments/assets/5526b73d-821a-4ecb-9d59-f86422e194a0" />
 
 
